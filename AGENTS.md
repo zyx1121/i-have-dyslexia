@@ -4,7 +4,7 @@ One agent skill, `skills/i-have-dyslexia/SKILL.md`, that formats replies for rea
 
 ## Rules
 
-- The skill stays opt-in: keep `disable-model-invocation: true`.
+- The skill stays opt-in: keep `disable-model-invocation: true` in `SKILL.md` and `allow_implicit_invocation: false` in `agents/openai.yaml`.
 - Quote the YAML `description` value. It contains a colon.
 - Keep `plugin.json`, `.claude-plugin/`, `.codex-plugin/` and `.agents/plugins/` in agreement on the name and the description.
 - Each rule in the skill must trace to how dyslexia changes reading. Do not add typesetting rules.
@@ -17,5 +17,7 @@ claude plugin validate .
 ```
 
 `node scripts/check.mjs <transcript.jsonl>...` counts, per rule, how many past replies break the rules a script can judge (sentence length, one sentence per bullet, list and paragraph size, bold share, italics, number words). Run it on the same transcripts before and after a rule change.
+
+`node scripts/manifests.mjs` checks that the manifests agree, that the skill stays opt-in on every host, and that no document has an em dash. CI runs it with `claude plugin validate .` on every pull request.
 
 Then install the plugin from a local path, type `/i-have-dyslexia` and read the next reply. It must follow the skeleton.

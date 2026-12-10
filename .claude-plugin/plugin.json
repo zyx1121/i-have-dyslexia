@@ -1,4 +1,13 @@
 {
   "name": "i-have-dyslexia",
-  "description": "Shape Claude Code output for a dyslexic reader: short sentences, one idea per line, a fixed reply skeleton, bold anchors, no walls of text."
+  "version": "0.2.0",
+  "description": "Shape Claude Code output for a dyslexic reader: short sentences, one idea per line, a fixed reply skeleton, bold anchors, no walls of text.",
+  "author": {
+    "name": "Yongxiang Zhan",
+    "url": "https://github.com/zyx1121"
+  },
+  "homepage": "https://github.com/zyx1121/i-have-dyslexia",
+  "repository": "https://github.com/zyx1121/i-have-dyslexia",
+  "license": "MIT",
+  "keywords": ["dyslexia", "adhd", "accessibility", "a11y", "readability", "plain-language", "output-style"]
 }
