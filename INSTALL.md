@@ -1,6 +1,6 @@
 # Install i-have-dyslexia
 
-One skill. Claude Code, Codex, Antigravity, and any harness that reads agent skills.
+One skill. Claude Code, Codex, Gemini CLI, Antigravity, and any harness that reads agent skills.
 
 <details>
 <summary><strong>Claude Code</strong></summary>
@@ -139,7 +139,50 @@ Always follow the rules in the `i-have-dyslexia` skill: fixed skeleton, one sent
 </details>
 
 <details>
-<summary><strong>Cursor, OpenCode, Amp, Pi, and any other agent-skills harness</strong></summary>
+<summary><strong>Gemini CLI</strong></summary>
+
+### Install
+
+```bash
+gemini extensions install https://github.com/zyx1121/i-have-dyslexia
+```
+
+Type `/i-have-dyslexia`. Gemini CLI asks once before it activates the skill.
+
+### Verify
+
+```bash
+gemini extensions list
+```
+
+### Update
+
+```bash
+gemini extensions update i-have-dyslexia
+```
+
+### Uninstall
+
+```bash
+gemini extensions uninstall i-have-dyslexia
+```
+
+Or keep it installed and turn it off: `gemini extensions disable i-have-dyslexia`.
+
+### Always-on (optional)
+
+Add to `~/.gemini/GEMINI.md`:
+
+```markdown
+## Output style
+
+Always follow the rules in the `i-have-dyslexia` skill: fixed skeleton, one sentence per bullet, sentences under 15 words, bold anchors, no walls of text.
+```
+
+</details>
+
+<details>
+<summary><strong>Cursor, OpenCode, Amp, Pi, Muse Code, and any other agent-skills harness</strong></summary>
 
 Works with any harness that reads agent skills. Swap `-a <agent>` for yours.
 
@@ -153,6 +196,8 @@ npx skills add zyx1121/i-have-dyslexia -a opencode -y
 ```
 
 New agent chat, type `/i-have-dyslexia`.
+
+Muse Code also reads `~/.agents/skills` and `~/.claude/skills`, so a global install (`-g`) reaches it. You can also run `muse skills install ./i-have-dyslexia/skills/i-have-dyslexia --scope user` from a clone.
 
 Without the CLI, copy the skill folder into whatever path your agent scans:
 
@@ -185,7 +230,7 @@ npx skills remove i-have-dyslexia -g    # if installed globally
 
 ### Always-on (optional)
 
-Paste this into your agent's persistent rules file. Cursor: **Settings → Rules → User Rules**, or a project rule under `.cursor/rules/` with `alwaysApply: true`. OpenCode: `~/.config/opencode/AGENTS.md`.
+Paste this into your agent's persistent rules file. Cursor: **Settings → Rules → User Rules**, or a project rule under `.cursor/rules/` with `alwaysApply: true`. OpenCode: `~/.config/opencode/AGENTS.md`. Muse Code: `AGENTS.md` in the project.
 
 ```markdown
 ## Output style
@@ -197,7 +242,7 @@ Always follow the rules in the `i-have-dyslexia` skill: fixed skeleton, one sent
 
 ## How activation works
 
-1. **Installed, not invoked.** Nothing happens. `SKILL.md` sets `disable-model-invocation: true`, so the model never sees the skill and never applies the rules on its own.
+1. **Installed, not invoked.** Nothing happens. `SKILL.md` sets `disable-model-invocation: true` and `agents/openai.yaml` sets `allow_implicit_invocation: false`, so Claude Code and Codex never apply the rules on their own. Gemini CLI asks you before it activates a skill. Antigravity, Muse Code and other skill hosts may load it when a prompt matches.
 2. **You type `/i-have-dyslexia`.** Rules on for that session. "stop dyslexia mode" or "normal mode" turns them off.
 3. **You add the always-on config above.** Rules on from message one, every session.
 

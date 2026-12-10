@@ -5,6 +5,7 @@
 <p><strong>Replies from coding agents that a reader with dyslexia can skim, not only shorter walls of text.</strong></p>
 
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757?style=flat-square)](https://docs.anthropic.com/en/docs/claude-code/plugins)
+[![Gemini CLI](https://img.shields.io/badge/Gemini%20CLI-extension-4285F4?style=flat-square)](https://geminicli.com/extensions/)
 [![Codex](https://img.shields.io/badge/Codex-plugin-000000?style=flat-square)](https://github.com/openai/codex)
 [![Agent Skills](https://img.shields.io/badge/agent-skills-4B5563?style=flat-square)](skills/i-have-dyslexia/SKILL.md)
 [![License](https://img.shields.io/github/license/zyx1121/i-have-dyslexia?style=flat-square)](LICENSE)
@@ -43,7 +44,7 @@
 </tr>
 </table>
 
-Dense text is hard to decode. Long lines lose the reader at each wrap, and a layout that changes in each reply must be learned again each time. This skill moves that cost from you to the agent. The example above shows the same facts in both columns. It is a sibling of [i-have-adhd](https://github.com/ayghri/i-have-adhd): that one keeps the agent from hiding the answer, and this one keeps the text easy to decode.
+For readers with dyslexia or ADHD, and anyone who skims. Dense text is hard to decode. Long lines lose the reader at each wrap, and a layout that changes in each reply must be learned again each time. This skill moves that cost from you to the agent. The example above shows the same facts in both columns. It is a sibling of [i-have-adhd](https://github.com/ayghri/i-have-adhd): that one keeps the agent from hiding the answer, and this one keeps the text easy to decode.
 
 ## Features
 
@@ -55,21 +56,28 @@ Dense text is hard to decode. Long lines lose the reader at each wrap, and a lay
 
 ## Quick start
 
-Claude Code:
+| Host | Install | Turn on |
+|------|---------|---------|
+| Claude Code | `claude plugin marketplace add zyx1121/i-have-dyslexia`, then `claude plugin install i-have-dyslexia@i-have-dyslexia` | `/i-have-dyslexia` |
+| Codex | `codex plugin marketplace add zyx1121/i-have-dyslexia --ref main`, then `codex plugin add i-have-dyslexia@i-have-dyslexia` | `$i-have-dyslexia` |
+| Gemini CLI | `gemini extensions install https://github.com/zyx1121/i-have-dyslexia` | `/i-have-dyslexia` |
+| Antigravity | `agy plugin install https://github.com/zyx1121/i-have-dyslexia` | "Use the i-have-dyslexia skill" |
+| Cursor, OpenCode, Amp, Pi, Muse Code and other skill hosts | `npx skills add zyx1121/i-have-dyslexia -g` | `/i-have-dyslexia` or "Use the i-have-dyslexia skill" |
 
-```sh
-claude plugin marketplace add zyx1121/i-have-dyslexia
-claude plugin install i-have-dyslexia@i-have-dyslexia
+The next reply uses the layout. Update, uninstall and always-on steps for each host are in [INSTALL.md](INSTALL.md).
+
+### Cloud agents
+
+A cloud agent with a shell runs on its own machine, so install the skill there. Paste this prompt into the agent:
+
+```text
+Install the agent skill at https://github.com/zyx1121/i-have-dyslexia on this machine.
+1. Run: npx -y skills add zyx1121/i-have-dyslexia -g -y
+2. If npx is missing, run: git clone --depth 1 https://github.com/zyx1121/i-have-dyslexia /tmp/i-have-dyslexia
+   then copy /tmp/i-have-dyslexia/skills/i-have-dyslexia to ~/.agents/skills/i-have-dyslexia
+3. Read ~/.agents/skills/i-have-dyslexia/SKILL.md and follow its rules in every reply until I say "stop dyslexia mode".
+4. Reply with the path you installed to, using the new layout.
 ```
-
-Codex:
-
-```sh
-codex plugin marketplace add zyx1121/i-have-dyslexia --ref main
-codex plugin add i-have-dyslexia@i-have-dyslexia
-```
-
-Type `/i-have-dyslexia` in Claude Code or `$i-have-dyslexia` in Codex. The next reply uses the layout. For Antigravity, Cursor, OpenCode, Amp, Pi and other skill hosts, see [INSTALL.md](INSTALL.md).
 
 ## Usage
 
@@ -112,6 +120,7 @@ Say "stop dyslexia mode" to turn it off.
 
 - It changes the layout of replies, not their facts or length limits.
 - Hosts that do not read agent skills need the always-on snippet.
+- Gemini CLI, Antigravity and Muse Code have no explicit-only switch. Gemini CLI asks you before it activates a skill; the others may load it when a prompt matches.
 
 ## For AI agents
 
@@ -119,8 +128,9 @@ Facts for coding agents and LLM tools. The rules for changing the code are in [A
 
 - **Summary**: one agent skill that formats replies for readers with dyslexia: fixed skeleton, short sentences, bold anchors, paragraphs of 2 sentences, lists of 5 items.
 - **Type**: plugin
-- **Interfaces**: skill `i-have-dyslexia` (`/i-have-dyslexia` in Claude Code, `$i-have-dyslexia` in Codex)
-- **Install**: `claude plugin marketplace add zyx1121/i-have-dyslexia && claude plugin install i-have-dyslexia@i-have-dyslexia`. Other hosts: [INSTALL.md](INSTALL.md).
+- **Interfaces**: skill `i-have-dyslexia` (`/i-have-dyslexia` in Claude Code and Gemini CLI, `$i-have-dyslexia` in Codex)
+- **Keywords**: dyslexia, ADHD, accessibility, a11y, readability, plain language, output style
+- **Install**: `claude plugin marketplace add zyx1121/i-have-dyslexia && claude plugin install i-have-dyslexia@i-have-dyslexia`. Any skill host: `npx skills add zyx1121/i-have-dyslexia`. Other hosts: [INSTALL.md](INSTALL.md).
 - **Run**: type `/i-have-dyslexia`
 - **Verify**: `claude plugin list` shows the plugin, and the next reply follows the skeleton
 - **Config**: none. Opt-in only (`disable-model-invocation: true`).

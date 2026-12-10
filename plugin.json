@@ -1,5 +1,20 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "i-have-dyslexia",
-  "description": "Shape Antigravity output for a dyslexic reader: short sentences, one idea per line, a fixed reply skeleton, bold anchors, no walls of text."
+  "displayName": "I Have Dyslexia",
+  "version": "0.2.0",
+  "description": "Shape Antigravity output for a dyslexic reader: short sentences, one idea per line, a fixed reply skeleton, bold anchors, no walls of text.",
+  "author": {
+    "name": "Yongxiang Zhan",
+    "url": "https://github.com/zyx1121"
+  },
+  "homepage": "https://github.com/zyx1121/i-have-dyslexia",
+  "repository": "https://github.com/zyx1121/i-have-dyslexia",
+  "license": "MIT",
+  "keywords": ["dyslexia", "adhd", "accessibility", "a11y", "readability", "plain-language", "output-style"],
+  "suggestedPrompts": [
+    "Use the i-have-dyslexia skill for the rest of this session.",
+    "Explain this error with the i-have-dyslexia skill: short lines, bold anchors.",
+    "Stop dyslexia mode."
+  ]
 }
