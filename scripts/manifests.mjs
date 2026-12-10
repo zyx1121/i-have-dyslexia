@@ -24,6 +24,19 @@ expect(new Set(Object.values(versions)).size === 1, `version differs: ${JSON.str
 expect(claudeMarket.plugins?.[0]?.name === NAME, ".claude-plugin/marketplace.json: plugins[0].name");
 expect(agentsMarket.plugins?.[0]?.name === NAME, ".agents/plugins/marketplace.json: plugins[0].name");
 
+// One icon for every host. The Claude directory reads .claude-plugin/icon.png.
+// Antigravity leaves dot folders out of its bundle, so it and Codex use a copy in assets/.
+const ICON = ".claude-plugin/icon.png";
+const LOGO = "assets/icon.png";
+const png = readFileSync(new URL(`../${ICON}`, import.meta.url));
+const side = [png.readUInt32BE(16), png.readUInt32BE(20)];
+expect(png.toString("latin1", 1, 4) === "PNG", `${ICON}: must be a PNG`);
+expect(side[0] === side[1] && side[0] >= 512 && side[0] <= 2048, `${ICON}: square, 512 to 2048 px, got ${side.join("x")}`);
+expect(png.length < 2 * 1024 * 1024, `${ICON}: under 2 MB`);
+expect(png.equals(readFileSync(new URL(`../${LOGO}`, import.meta.url))), `${LOGO}: must be the same file as ${ICON}`);
+expect(agy.logo === LOGO, `plugin.json: logo must be ${LOGO}`);
+expect(codex.interface?.logo === `./${LOGO}`, `.codex-plugin/plugin.json: interface.logo must be ./${LOGO}`);
+
 const skill = read(`skills/${NAME}/SKILL.md`);
 const front = skill.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
 expect(/^name: i-have-dyslexia$/m.test(front), "SKILL.md: name must match the folder");

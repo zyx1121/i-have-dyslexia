@@ -36,6 +36,7 @@
       "Make this answer easy to decode: short lines, bold anchors.",
       "Review this response for dyslexia-friendly structure."
     ],
-    "brandColor": "#D97706"
+    "logo": "./assets/icon.png",
+    "brandColor": "#111111"
   }
 }
