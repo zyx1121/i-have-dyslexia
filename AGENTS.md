@@ -7,6 +7,7 @@ One agent skill, `skills/i-have-dyslexia/SKILL.md`, that formats replies for rea
 - The skill stays opt-in: keep `disable-model-invocation: true` in `SKILL.md` and `allow_implicit_invocation: false` in `agents/openai.yaml`.
 - Quote the YAML `description` value. It contains a colon.
 - Keep `plugin.json`, `.claude-plugin/`, `.codex-plugin/` and `.agents/plugins/` in agreement on the name and the description.
+- The icon is the zyx icon (dark, 1024 px). `.claude-plugin/icon.png` is for the Claude directory, which locks it at the first submission. `assets/icon.png` is the same file for Antigravity and Codex, because Antigravity leaves dot folders out of its bundle.
 - Each rule in the skill must trace to how dyslexia changes reading. Do not add typesetting rules.
 - Repository documents are English. No em dashes.
 
