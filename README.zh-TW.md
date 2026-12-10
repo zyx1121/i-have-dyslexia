@@ -57,21 +57,28 @@
 
 ## 快速開始
 
-Claude Code：
+| 宿主 | 安裝 | 開啟 |
+|------|---------|---------|
+| Claude Code | `claude plugin marketplace add zyx1121/i-have-dyslexia`，再 `claude plugin install i-have-dyslexia@i-have-dyslexia` | `/i-have-dyslexia` |
+| Codex | `codex plugin marketplace add zyx1121/i-have-dyslexia --ref main`，再 `codex plugin add i-have-dyslexia@i-have-dyslexia` | `$i-have-dyslexia` |
+| Gemini CLI | `gemini extensions install https://github.com/zyx1121/i-have-dyslexia` | `/i-have-dyslexia` |
+| Antigravity | `agy plugin install https://github.com/zyx1121/i-have-dyslexia` | 說「Use the i-have-dyslexia skill」 |
+| Cursor、OpenCode、Amp、Pi、Muse Code | `npx skills add zyx1121/i-have-dyslexia -g` | `/i-have-dyslexia` |
 
-```sh
-claude plugin marketplace add zyx1121/i-have-dyslexia
-claude plugin install i-have-dyslexia@i-have-dyslexia
+下一則回覆就會套用這個版面。各宿主的更新、移除與常駐設定，請看 [INSTALL.md](INSTALL.md)。
+
+### 雲端 agent
+
+雲端 agent 跑在自己的機器上，要把 skill 裝在那台機器。把下面這段提示詞貼給它（英文原文即可）：
+
+```text
+Install the agent skill at https://github.com/zyx1121/i-have-dyslexia on this machine.
+1. Run: npx -y skills add zyx1121/i-have-dyslexia -g -y
+2. If npx is missing, run: git clone --depth 1 https://github.com/zyx1121/i-have-dyslexia /tmp/i-have-dyslexia
+   then copy /tmp/i-have-dyslexia/skills/i-have-dyslexia to ~/.agents/skills/i-have-dyslexia
+3. Read ~/.agents/skills/i-have-dyslexia/SKILL.md and follow its rules in every reply until I say "stop dyslexia mode".
+4. Reply with the path you installed to, using the new layout.
 ```
-
-Codex：
-
-```sh
-codex plugin marketplace add zyx1121/i-have-dyslexia --ref main
-codex plugin add i-have-dyslexia@i-have-dyslexia
-```
-
-在 Claude Code 輸入 `/i-have-dyslexia`，或在 Codex 輸入 `$i-have-dyslexia`。下一則回覆就會套用這個版面。Antigravity、Cursor、OpenCode、Amp、Pi 與其他 skill 宿主，請看 [INSTALL.md](INSTALL.md)。
 
 ## 使用方式
 

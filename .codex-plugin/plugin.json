@@ -11,10 +11,14 @@
   "license": "MIT",
   "keywords": [
     "dyslexia",
+    "adhd",
     "accessibility",
     "output-style",
     "skills",
-    "codex"
+    "codex",
+    "a11y",
+    "readability",
+    "plain-language"
   ],
   "skills": "./skills/",
   "interface": {

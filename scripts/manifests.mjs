@@ -12,13 +12,15 @@ const NAME = "i-have-dyslexia";
 const claude = json(".claude-plugin/plugin.json");
 const codex = json(".codex-plugin/plugin.json");
 const agy = json("plugin.json");
+const gemini = json("gemini-extension.json");
 const claudeMarket = json(".claude-plugin/marketplace.json");
 const agentsMarket = json(".agents/plugins/marketplace.json");
 
-for (const [file, m] of [["plugin.json", agy], [".claude-plugin/plugin.json", claude], [".codex-plugin/plugin.json", codex]]) {
+for (const [file, m] of [["plugin.json", agy], [".claude-plugin/plugin.json", claude], [".codex-plugin/plugin.json", codex], ["gemini-extension.json", gemini]]) {
   expect(m.name === NAME, `${file}: name is ${m.name}, want ${NAME}`);
 }
-expect(claude.version === codex.version, `version differs: .claude-plugin ${claude.version}, .codex-plugin ${codex.version}`);
+const versions = { "plugin.json": agy.version, ".claude-plugin": claude.version, ".codex-plugin": codex.version, "gemini-extension.json": gemini.version };
+expect(new Set(Object.values(versions)).size === 1, `version differs: ${JSON.stringify(versions)}`);
 expect(claudeMarket.plugins?.[0]?.name === NAME, ".claude-plugin/marketplace.json: plugins[0].name");
 expect(agentsMarket.plugins?.[0]?.name === NAME, ".agents/plugins/marketplace.json: plugins[0].name");
 

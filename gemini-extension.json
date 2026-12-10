@@ -1,0 +1,5 @@
+{
+  "name": "i-have-dyslexia",
+  "version": "0.2.0",
+  "description": "Dyslexia-friendly replies for Gemini CLI: a fixed reply skeleton, short sentences, bold anchors, no walls of text. Opt-in with /i-have-dyslexia."
+}

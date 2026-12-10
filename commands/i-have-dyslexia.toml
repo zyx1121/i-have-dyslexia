@@ -1,0 +1,6 @@
+description = "Turn on dyslexia-friendly replies until you say \"stop dyslexia mode\"."
+prompt = """
+Activate the i-have-dyslexia skill with the activate_skill tool.
+Follow its rules in every reply until I say "stop dyslexia mode".
+{{args}}
+"""
