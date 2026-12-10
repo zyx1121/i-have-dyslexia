@@ -8,6 +8,9 @@
   },
   "homepage": "https://github.com/zyx1121/i-have-dyslexia",
   "repository": "https://github.com/zyx1121/i-have-dyslexia",
+  "documentationUrl": "https://github.com/zyx1121/i-have-dyslexia#readme",
+  "supportUrl": "https://github.com/zyx1121/i-have-dyslexia/issues",
+  "privacyPolicyUrl": "https://github.com/zyx1121/i-have-dyslexia/blob/main/PRIVACY.md",
   "license": "MIT",
   "keywords": ["dyslexia", "adhd", "accessibility", "a11y", "readability", "plain-language", "output-style"]
 }
