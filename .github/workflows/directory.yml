@@ -1,0 +1,51 @@
+name: directory
+
+# Keep the `directory` branch as the copy submitted to the Claude plugin
+# directory: the plugin itself, without the development files on main.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build the directory copy
+        run: sh scripts/directory.sh "$RUNNER_TEMP/directory"
+      - name: The copy validates
+        run: npx -y @anthropic-ai/claude-code plugin validate "$RUNNER_TEMP/directory"
+      - name: Publish to the directory branch
+        if: github.event_name != 'pull_request'
+        env:
+          SRC: ${{ github.sha }}
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth 1 origin directory; then
+            git switch -c directory FETCH_HEAD
+          else
+            git switch --orphan directory
+          fi
+          git rm -rq --ignore-unmatch .
+          git clean -fdxq
+          cp -R "$RUNNER_TEMP/directory/." .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The directory branch is up to date."
+            exit 0
+          fi
+          git commit -qm "chore: build the directory copy from ${SRC}"
+          git push origin directory

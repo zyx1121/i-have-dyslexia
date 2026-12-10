@@ -9,6 +9,7 @@ One agent skill, `skills/i-have-dyslexia/SKILL.md`, that formats replies for rea
 - Keep `plugin.json`, `.claude-plugin/`, `.codex-plugin/` and `.agents/plugins/` in agreement on the name and the description.
 - The icon is the zyx icon (dark, 1024 px). `.claude-plugin/icon.png` is for the Claude directory, which locks it at the first submission. `assets/icon.png` is the same file for Antigravity and Codex, because Antigravity leaves dot folders out of its bundle.
 - Each rule in the skill must trace to how dyslexia changes reading. Do not add typesetting rules.
+- The Claude directory takes the `directory` branch, not main. CI builds it with `scripts/directory.sh` on every push to main: the plugin manifest, the icon, the skill, the license and the readme. Keep anything else out of that copy.
 - Repository documents are English. No em dashes.
 
 ## Verify
