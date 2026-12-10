@@ -4,4 +4,4 @@ interface:
   default_prompt: "Use $i-have-dyslexia to make this response easy to decode: short lines, bold anchors, no walls of text."
 
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

@@ -1,0 +1,40 @@
+#!/usr/bin/env node
+// Checks that every manifest names the same plugin and version, and that the skill stays opt-in.
+// Usage: node scripts/manifests.mjs
+import { readFileSync } from "node:fs";
+
+const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
+const json = (p) => JSON.parse(read(p));
+const errors = [];
+const expect = (ok, msg) => ok || errors.push(msg);
+
+const NAME = "i-have-dyslexia";
+const claude = json(".claude-plugin/plugin.json");
+const codex = json(".codex-plugin/plugin.json");
+const agy = json("plugin.json");
+const claudeMarket = json(".claude-plugin/marketplace.json");
+const agentsMarket = json(".agents/plugins/marketplace.json");
+
+for (const [file, m] of [["plugin.json", agy], [".claude-plugin/plugin.json", claude], [".codex-plugin/plugin.json", codex]]) {
+  expect(m.name === NAME, `${file}: name is ${m.name}, want ${NAME}`);
+}
+expect(claude.version === codex.version, `version differs: .claude-plugin ${claude.version}, .codex-plugin ${codex.version}`);
+expect(claudeMarket.plugins?.[0]?.name === NAME, ".claude-plugin/marketplace.json: plugins[0].name");
+expect(agentsMarket.plugins?.[0]?.name === NAME, ".agents/plugins/marketplace.json: plugins[0].name");
+
+const skill = read(`skills/${NAME}/SKILL.md`);
+const front = skill.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
+expect(/^name: i-have-dyslexia$/m.test(front), "SKILL.md: name must match the folder");
+expect(/^disable-model-invocation: true$/m.test(front), "SKILL.md: keep disable-model-invocation: true (opt-in)");
+expect(/^description: '.*'$/m.test(front), "SKILL.md: quote the description");
+expect(/allow_implicit_invocation: false/.test(read(`skills/${NAME}/agents/openai.yaml`)), "agents/openai.yaml: keep allow_implicit_invocation: false (opt-in)");
+
+for (const f of ["README.md", "INSTALL.md", "AGENTS.md", `skills/${NAME}/SKILL.md`]) {
+  expect(!read(f).includes("—"), `${f}: no em dashes`);
+}
+
+if (errors.length) {
+  for (const e of errors) console.error(`error: ${e}`);
+  process.exit(1);
+}
+console.log("manifests ok");
