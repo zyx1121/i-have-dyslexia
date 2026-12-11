@@ -15,23 +15,52 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - name: Build the directory copy
         run: sh scripts/directory.sh "$RUNNER_TEMP/directory"
       - name: The copy validates
-        run: npx -y @anthropic-ai/claude-code plugin validate "$RUNNER_TEMP/directory"
+        # A fixed version: this job runs on every pull request.
+        run: npx -y @anthropic-ai/claude-code@2.1.341 plugin validate "$RUNNER_TEMP/directory"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: directory
+          path: ${{ runner.temp }}/directory
+          include-hidden-files: true
+
+  publish:
+    # Only main is published, one run at a time, and only while its commit is
+    # still the tip of main: a late run never puts back an older copy.
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: directory
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: directory
+          path: ${{ runner.temp }}/directory
       - name: Publish to the directory branch
-        if: github.event_name != 'pull_request'
         env:
           SRC: ${{ github.sha }}
         run: |
           set -eu
+          if [ "$(git rev-parse origin/main)" != "$SRC" ]; then
+            echo "main has moved past $SRC; its own run publishes."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git fetch --depth 1 origin directory; then
