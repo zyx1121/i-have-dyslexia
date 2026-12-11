@@ -129,13 +129,13 @@ Facts for coding agents and LLM tools. The rules for changing the code are in [A
 - **Summary**: one agent skill that formats replies for readers with dyslexia: fixed skeleton, short sentences, bold anchors, paragraphs of 2 sentences, lists of 5 items.
 - **Type**: plugin
 - **Interfaces**: skill `i-have-dyslexia` (`/i-have-dyslexia` in Claude Code and Gemini CLI, `$i-have-dyslexia` in Codex)
-- **Keywords**: dyslexia, ADHD, accessibility, a11y, readability, plain language, output style
 - **Install**: `claude plugin marketplace add zyx1121/i-have-dyslexia && claude plugin install i-have-dyslexia@i-have-dyslexia`. Any skill host: `npx skills add zyx1121/i-have-dyslexia`. Other hosts: [INSTALL.md](INSTALL.md).
 - **Run**: type `/i-have-dyslexia`
 - **Verify**: `claude plugin list` shows the plugin, and the next reply follows the skeleton
 - **Config**: none. Opt-in only (`disable-model-invocation: true`).
 - **Secrets**: none
 - **Limits**: changes layout only
+- **Keywords**: dyslexia, ADHD, accessibility, a11y, readability, plain language, output style
 
 ## Development
 
